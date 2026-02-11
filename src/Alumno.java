@@ -26,6 +26,9 @@ public class Alumno implements Serializable {
     }
     @Override
     public String toString() {
-        return "Alumno{" + "nombre=" + nombre + ", nota=" + nota + '}';
+        return "Alumno{" +
+                "nombre='" + nombre + '\'' +
+                ", nota=" + nota +
+                '}';
     }
 }

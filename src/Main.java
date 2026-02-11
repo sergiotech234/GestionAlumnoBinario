@@ -1,21 +1,26 @@
-import java.io.*;
-import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
-            public static void main(String[] args) {
-                ArrayList<Alumno> alumnosDePrueba = new ArrayList<>();
-                alumnosDePrueba.add(new Alumno("Ana Lopez", 8.5));
-                alumnosDePrueba.add(new Alumno("Pedro Marmol", 4.2));
-                alumnosDePrueba.add(new Alumno("Marta Sanchez", 9.8));
-                alumnosDePrueba.add(new Alumno("Juan Perez", 5.0));
 
-                try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("alumnos.dat"))) {
-                    oos.writeObject(alumnosDePrueba);
-                    System.out.println("Archivo 'alumnos.dat' creado con 4 alumnos.");
-                    System.out.println(alumnosDePrueba);
+    public static void main(String[] args) {
 
-                } catch (IOException e) {
-                    System.out.println("Error al crear el archivo: " + e.getMessage());
-                }
-            }
+        Arepository repository = new Arepository("alumnos.dat");
+        GAservice service = new GAservice();
+
+        List<Alumno> alumnos = repository.cargarAlumnos();
+
+        System.out.println("=== NOTAS DE ALUMNOS ===");
+        service.mostrarNotas(alumnos);
+
+        System.out.println("\n=== ORDENADOS POR NOTA ===");
+        service.ordenarPorNota(alumnos)
+                .forEach(System.out::println);
+
+        System.out.println("\n=== ALUMNOS APROBADOS ===");
+        service.obtenerAprobados(alumnos)
+                .forEach(System.out::println);
+
+        System.out.println("\n=== MEJOR ALUMNO ===");
+        System.out.println(service.mejorAlumno(alumnos));
+    }
 }

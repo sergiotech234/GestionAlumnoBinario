@@ -1,28 +1,30 @@
-import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class GAservice {
-    public void analizarAlumnos(ArrayList<Alumno> lista) {
-        if (lista.isEmpty()) return;
 
-        // 1. Mostrar todos
-        System.out.println("--- Lista de Alumnos ---");
-        for (Alumno a : lista) System.out.println(a);
+    public void mostrarNotas(List<Alumno> alumnos) {
+        alumnos.forEach(a ->
+                System.out.println(a.getNombre() + " - Nota: " + a.getNota()));
+    }
 
-        // 2. Filtrar aprobados (nota >= 5)
-        System.out.println("\n--- Aprobados ---");
-        for (Alumno a : lista) {
-            if (a.nota >= 5) System.out.println(a.nombre);
-        }
+    public List<Alumno> ordenarPorNota(List<Alumno> alumnos) {
+        return alumnos.stream()
+                .sorted(Comparator.comparingDouble(Alumno::getNota).reversed())
+                .collect(Collectors.toList());
+    }
 
-        // 3. Buscar al mejor (El "King" de la clase)
-        Alumno mejor = lista.get(0);
-        for (Alumno a : lista) {
-            if (a.nota > mejor.nota) mejor = a;
-        }
-        System.out.println("\nEl mejor es: " + mejor.nombre + " con un " + mejor.nota);
+    public List<Alumno> obtenerAprobados(List<Alumno> alumnos) {
+        return alumnos.stream()
+                .filter(a -> a.getNota() >= 5)
+                .collect(Collectors.toList());
+    }
 
-        // 4. Ordenar (Truco de magia de Java)
-        lista.sort((a1, a2) -> Double.compare(a2.nota, a1.nota));
-        System.out.println("\n--- Ranking (Mayor a Menor) ---");
-        for (Alumno a : lista) System.out.println(a);
+    public Alumno mejorAlumno(List<Alumno> alumnos) {
+        return alumnos.stream()
+                .max(Comparator.comparingDouble(Alumno::getNota))
+                .orElse(null);
     }
 }
+
