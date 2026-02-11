@@ -12,6 +12,7 @@ public class Main {
                 try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("alumnos.dat"))) {
                     oos.writeObject(alumnosDePrueba);
                     System.out.println("Archivo 'alumnos.dat' creado con 4 alumnos.");
+                    System.out.println(alumnosDePrueba);
 
                 } catch (IOException e) {
                     System.out.println("Error al crear el archivo: " + e.getMessage());
