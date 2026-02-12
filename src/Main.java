@@ -1,26 +1,21 @@
 import java.util.List;
 
 public class Main {
-
     public static void main(String[] args) {
+        Arepository repositorio = new Arepository("alumnos.dat");
 
-        Arepository repository = new Arepository("alumnos.dat");
-        GAservice service = new GAservice();
+        List<Alumno> alumnos = repositorio.leerAlumnos();
 
-        List<Alumno> alumnos = repository.cargarAlumnos();
+        if (alumnos.isEmpty()) {
+            System.out.println("No hay alumnos");
+            return;
+        }
 
-        System.out.println("=== NOTAS DE ALUMNOS ===");
-        service.mostrarNotas(alumnos);
+        GAservice service = new GAservice(alumnos);
 
-        System.out.println("\n=== ORDENADOS POR NOTA ===");
-        service.ordenarPorNota(alumnos)
-                .forEach(System.out::println);
-
-        System.out.println("\n=== ALUMNOS APROBADOS ===");
-        service.obtenerAprobados(alumnos)
-                .forEach(System.out::println);
-
-        System.out.println("\n=== MEJOR ALUMNO ===");
-        System.out.println(service.mejorAlumno(alumnos));
+        service.mostrarNotas();
+        service.mostrarOrdenadosporNota();
+        service.mostrarAprobados();
+        service.mostrarMejorAlumno();
     }
 }

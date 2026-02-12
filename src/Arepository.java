@@ -1,39 +1,27 @@
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-
 public class Arepository {
+        private String ruta;
 
-    private String alumno = "alumnos.dat";
-
-    public Arepository(String alumno) {
-        this.alumno = alumno;
+    public Arepository(String ruta) {
+        this.ruta = ruta;
     }
 
-    public List<Alumno> cargarAlumnos() {
-        ArrayList<Alumno> alumnos = new ArrayList<>();
+    public List<Alumno> leerAlumnos(){
+            List<Alumno> lista = new ArrayList<>();
 
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("alumnos.dat"))) {
+            try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ruta))){
+                lista = (List<Alumno>) ois.readObject();
 
-            // Declaramos el objeto fuera para que sea accesible en la condición si fuera necesario
-            Alumno alumnoLeido;
 
-            do {
-                alumnoLeido = (Alumno) ois.readObject();
-                if (alumnoLeido != null) {
-                    alumnos.add(alumnoLeido);
-                }
-            } while (true); // Seguirá ejecutándose hasta que salte la EOFException
-
-        } catch (IOException e) {
-            // Es la forma normal de saber que el archivo terminó con ObjectInputStream
-            System.out.println("Fin del fichero alcanzado.");
-        } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
+            }catch (FileNotFoundException e){
+                System.out.println("No se encontro el archivo");
+            }catch (IOException e){
+                System.out.println("Error de escrituta: " + e.getMessage());
+            }catch (ClassNotFoundException e){
+                System.out.println("Clase no encontrada");
+            }
+            return lista;
         }
-
-        return alumnos;
     }
-}
